@@ -1,0 +1,11 @@
+[[keywords]]
+words = ["ERROR", "error", "[error]", "CRIT", "crit", "FATAL", "fatal", "PANIC", "panic"]
+style = { fg = "red" }
+
+[[keywords]]
+words = ["WARN", "warn", "WARNING", "warning", "[warn]"]
+style = { fg = "yellow" }
+
+[[keywords]]
+words = ["INFO", "info", "NOTICE", "notice", "[info]", "[notice]"]
+style = { fg = "blue" }

@@ -1,6 +1,13 @@
 [tools]
-go = "system"
-python = "3.13.2"
+bazelisk = "latest"
+gitu = "latest"
+node = "22.14.0"
+pnpm = "10"
+python = "3.14.2"
+rust = "latest"
 
 [settings]
 python.uv_venv_auto = true
+disable_tools = ["go"]
+
+[env]

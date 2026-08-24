@@ -203,7 +203,7 @@ source "$HOME/.rye/env"
 eval "$(/opt/homebrew/bin/mise activate zsh)"
 export MISE_DISABLE_TOOLS="node pnpm uv"
 
-export ZSH="$HOME/.sheldon/repos/github.com/ohmyzsh/ohmyzsh"
+export ZSH="$HOME/.local/share/sheldon/repos/github.com/ohmyzsh/ohmyzsh"
 eval "$(sheldon source)"
 
 # pnpm

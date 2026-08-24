@@ -1,32 +1,26 @@
-# `sheldon` configuration file
-# ----------------------------
-#
-# You can modify this file directly or you can use one of the following
-# `sheldon` commands which are provided to assist in editing the config file:
-#
-# - `sheldon add` to add a new plugin to the config file
-# - `sheldon edit` to open up the config file in the default editor
-# - `sheldon remove` to remove a plugin from the config file
-#
-# See the documentation for more https://github.com/rossmacarthur/sheldon#readme
+# Sheldon configuration for Zsh.
 
 shell = "zsh"
 apply = ["defer"]
 
 [templates]
-defer = "{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}"
+defer = "{% for file in files %}zsh-defer -pr source \"{{ file }}\"\n{% endfor %}"
 
 [plugins.zsh-defer]
 github = "romkatv/zsh-defer"
 apply = ["source"]
 
+[plugins.zsh-cargo-completion]
+github = "MenkeTechnologies/zsh-cargo-completion"
+apply = ["source"]
+
 [plugins.compinit]
-inline = 'autoload -Uz compinit && zsh-defer compinit && compinit'
+inline = 'autoload -Uz compinit && compinit'
 
 [plugins.ohmyzsh-lib]
 github = "ohmyzsh/ohmyzsh"
 dir = "lib"
-use = ["termsupport.zsh","compfix.zsh","completion.zsh","grep.zsh","spectrum.zsh", "functions.zsh"]
+use = ["termsupport.zsh","compfix.zsh","grep.zsh","spectrum.zsh", "functions.zsh"]
 apply = ["source"]
 
 [plugins.zsh-256color]
@@ -42,20 +36,21 @@ inline = 'eval "$(mise activate zsh)"'
 github = "z-shell/zsh-eza"
 [plugins.forgit]
 github = "wfxr/forgit"
-[plugins.fzf-tab]
-github = "Aloxaf/fzf-tab"
+
+[plugins.fzf-path]
+inline = 'unset FZF_PATH'
+
 [plugins.fzf-zsh]
 github = "unixorn/fzf-zsh-plugin"
+apply = ["source"]
 [plugins.zoxide]
 remote = "https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/zoxide.plugin.zsh"
-[plugins.zsh-cargo-completion]
-github = "MenkeTechnologies/zsh-cargo-completion"
-[plugins.fast-syntax-highlighting]
-github = "z-shell/fast-syntax-highlighting"
-[plugins.zsh-autosuggestions]
-github = "zsh-users/zsh-autosuggestions"
-[plugins.zsh-completions]
-github = "zsh-users/zsh-completions"
+
+# Load this plugin directly. Deferred loading can recurse with Ghostty ZLE hooks.
+[plugins.zsh-autocomplete]
+github = "marlonrichert/zsh-autocomplete"
+apply = ["source"]
+
 [plugins.enhancd]
 github = "b4b4r07/enhancd"
 [plugins.zsh-activate-py-environment]

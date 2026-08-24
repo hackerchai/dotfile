@@ -1,13 +1,15 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
 add_newline = false
 command_timeout = 1000
 continuation_prompt = '▶▶ '
 
-format = """$all"""
+format = "$all"
 
 [character]
 success_symbol = "[❯](bold green)"
 error_symbol = "[✗](bold red)"
-vicmd_symbol = "[❮](bold green)"
+vimcmd_symbol = "[❮](bold green)"
 
 [line_break]
 disabled = true
@@ -47,10 +49,10 @@ full_symbol = "🔋"
 charging_symbol = "⚡️"
 discharging_symbol = "💀"
 
-[[battery.display]] # 当电量在 0% 到 10% 时以 "bold red" 样式显示
+[[battery.display]]
 threshold = 10
 style = "bold red"
 
-[[battery.display]] # 当电量在 10% 到 30% 时以 "bold yellow" 样式显示
+[[battery.display]]
 threshold = 30
 style = "bold yellow"

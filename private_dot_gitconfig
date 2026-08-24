@@ -1,7 +1,7 @@
 [user]
 	email = i@hackerchai.com
 	name = hackerchai
-	signingkey = 2808CA087B163A86
+	signingkey = 4F2152696EE9A860
 
 [commit]
 	gpgsign = true
@@ -15,30 +15,18 @@
 [core]
 	editor = vim
   pager = delta
+	excludesfile = ~/.gitignore_global
 
 [interactive]
 	diffFilter = delta --color-only
 
 [delta]
 	features = side-by-side line-numbers decorations
-	syntax-theme = Dracula
-	plus-style = syntax "#003800"
-	minus-style = syntax "#3f0001"
-	navigate = true
-
-[delta "decorations"]
-	commit-decoration-style = bold yellow box ul
-	file-style = bold yellow ul
-	file-decoration-style = none
-	hunk-header-decoration-style = cyan box ul
-
-[delta "line-numbers"]
-	line-numbers-left-style = cyan
-	line-numbers-right-style = cyan
-	line-numbers-minus-style = 124
-	line-numbers-plus-style = 28
+	syntax-theme = OneHalfLight
+  navigate = true
+  true-color = always
 [merge]
-	conflictstyle = diff3
+	conflictstyle = zdiff3
 
 [sequence]
 	editor = interactive-rebase-tool
@@ -71,3 +59,8 @@
 
 [url "ssh://git@github.com/"]
 	insteadOf = https://github.com/
+[gitbutler]
+	aiModelProvider = openai
+	aiOpenAIKeyOption = bringYourOwn
+	aiOpenAIModelName = gpt-4.1-mini
+	diffLengthLimit = 1000000

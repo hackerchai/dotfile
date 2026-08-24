@@ -1,0 +1,72 @@
+# ayu-light-24 theme configuration
+theme: ayu-light-24
+color: always
+paging: auto
+
+# Field configuration for light theme
+fields:
+  - timestamp
+  - level
+  - message
+
+# Highlighting configuration for light theme
+highlighting:
+  enabled: true
+
+  # Log level colors (optimized for light background)
+  level:
+    FATAL:
+      color: "#FF3333"
+      style: bold
+    ERROR:
+      color: "#E53E3E"
+      style: bold
+    WARN:
+      color: "#DD6B20"
+      style: bold
+    INFO:
+      color: "#3182CE"
+      style: normal
+    DEBUG:
+      color: "#718096"
+      style: normal
+    TRACE:
+      color: "#A0AEC0"
+      style: dim
+
+  # Keyword highlighting
+  keywords:
+    - pattern: "\\b(failed|failure|error)\\b"
+      color: "#E53E3E"
+      style: bold
+      case_sensitive: false
+    - pattern: "\\b(warning|warn)\\b"
+      color: "#DD6B20"
+      style: bold
+      case_sensitive: false
+    - pattern: "\\b(success|successful|ok)\\b"
+      color: "#38A169"
+      style: bold
+      case_sensitive: false
+    - pattern: "\\b(started|starting|begin)\\b"
+      color: "#3182CE"
+      style: normal
+      case_sensitive: false
+
+# Timestamp format (light theme friendly)
+time:
+  format: "%Y-%m-%d %H:%M:%S%.3f"
+  color: "#4A5568"
+  zone: local
+
+# Pager configuration
+pager:
+  command: less
+  options: ["-R", "-S", "-F", "-X", "--RAW-CONTROL-CHARS"]
+
+# Output configuration
+output:
+  format: compact
+  show_fields: true
+  wrap_lines: false
+  max_width: 120
