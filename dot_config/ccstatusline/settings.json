@@ -1,0 +1,99 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "1",
+        "type": "model",
+        "color": "cyan"
+      },
+      {
+        "id": "2",
+        "type": "separator"
+      },
+      {
+        "id": "03e83a54-669f-4d3f-a2ee-330616a4a25f",
+        "type": "thinking-effort"
+      },
+      {
+        "id": "6",
+        "type": "separator"
+      },
+      {
+        "id": "58b3f9ac-f280-461d-9cee-2666fdbf3466",
+        "type": "current-working-dir"
+      }
+    ],
+    [
+      {
+        "id": "56cedf88-46f8-49b6-87ec-8a1e59b395c7",
+        "type": "session-cost"
+      },
+      {
+        "id": "b4f46a54-80ce-4676-b17f-960a6e79d08a",
+        "type": "separator"
+      },
+      {
+        "id": "7f2d30f3-c940-4913-a685-1b1d36bc6335",
+        "type": "tokens-total"
+      },
+      {
+        "id": "12f7630e-d71a-476a-972e-5d8d51e2aee0",
+        "type": "separator"
+      },
+      {
+        "id": "d1182938-991b-4609-a3ed-8b157eaead23",
+        "type": "context-bar"
+      }
+    ],
+    [
+      {
+        "id": "57f66172-0260-4302-9b1b-fde51c7ebe65",
+        "type": "git-branch"
+      },
+      {
+        "id": "4a3359d6-c508-4470-be8a-6a1915b24a5d",
+        "type": "separator"
+      },
+      {
+        "id": "d7b64edb-48e7-410f-82e5-b97ea2c9bbf0",
+        "type": "git-pr"
+      },
+      {
+        "id": "af8eef75-9f1e-4c6a-b98d-eb1c2e95ff70",
+        "type": "separator"
+      },
+      {
+        "id": "7ddbf0d4-4f6c-4c0f-8797-9ce3805bff00",
+        "type": "git-changes"
+      },
+      {
+        "id": "e14bb541-59b6-4040-9d23-feef17cb54c3",
+        "type": "separator"
+      },
+      {
+        "id": "a32d3b51-87e6-49f7-8df4-65132451cfdc",
+        "type": "git-status"
+      }
+    ]
+  ],
+  "flexMode": "full-minus-40",
+  "compactThreshold": 60,
+  "colorLevel": 2,
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
+  }
+}

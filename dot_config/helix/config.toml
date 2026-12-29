@@ -1,0 +1,141 @@
+# Theme
+theme = "ayu_light"
+
+[keys.select]
+0 = "goto_line_start"
+"$" = "goto_line_end"
+"^" = "goto_first_nonwhitespace"
+D = ["extend_to_line_bounds", "delete_selection", "normal_mode"]
+k = ["extend_line_up", "extend_to_line_bounds"]
+j = ["extend_line_down", "extend_to_line_bounds"]
+
+[keys.normal]
+y = "yank_joined_to_clipboard"
+# Rewrite for VIM
+D = ["ensure_selections_forward", "extend_to_line_end", "delete_selection"]
+"0" = "goto_line_start"
+"$" = "goto_line_end"
+"^" = "goto_first_nonwhitespace"
+G = "goto_file_end"
+V = ["select_mode", "extend_to_line_bounds"]
+esc = ["collapse_selection", "keep_primary_selection"]
+
+# Rewrite for Jetbrains
+"Cmd-b" = "goto_definition"
+"Cmd-r" = "goto_reference"
+"Cmd-i" = "goto_implementation"
+"Cmd-e" = "buffer_picker"
+"Cmd-p" = "file_picker"
+"Cmd-o" = "symbol_picker"
+
+"C-b" = "goto_definition"
+"C-t" = "goto_reference"
+"C-i" = "goto_implementation"
+"C-e" = "buffer_picker"
+"C-p" = "file_picker"
+"C-r" = "rename_symbol"
+"C-[" = "jump_backward"
+"C-]" = "jump_forward"
+
+# Git related commands
+[keys.normal.space.g]
+s = ":run-shell-command git status"
+d = ":sh git diff %{buffer_name}"
+D = ":sh git diff %{buffer_name} | delta"
+l = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}"
+L = ":run-shell-command lazygit"
+x = ":reset-diff-change"
+
+# Yazi related
+C-y = ":sh zellij run -n Yazi -c -f -x 10%% -y 10%% --width 80%% --height 80%% -- bash ~/.config/helix/yazi-picker.sh open %{buffer_name}"
+[keys.normal.C-y]
+# Open file(s) in the current window
+y = ":sh tmux new-window -n fx '~/.config/helix/yazi-picker.sh open'"
+# Open file(s) in a vertical split
+v = ":sh tmux new-window -n fx '~/.config/helix/yazi-picker.sh vsplit'"
+# Open file(s) in a horizontal split
+h = ":sh tmux new-window -n fx '~/.config/helix/yazi-picker.sh hsplit'"
+
+[keys.normal.space]
+e = { w = ":write", c = ":bc", x = ":bco", l = ":toggle lsp.display-inlay-hints" }
+q = ":quit"
+
+[keys.normal."+"]
+f = ":format"
+w = ":toggle whitespace.render all"
+W = ":set whitespace.render none"
+s = ":toggle soft-wrap.enable"
+
+[keys.normal.space.f]
+f = "file_picker_in_current_directory"
+F = "file_picker"
+b = "file_picker_in_current_buffer_directory"
+"." = ":toggle-option file-picker.git-ignore"
+g = "global_search"
+e = "file_explorer"
+r = ":reload-all"
+d = [":vsplit-new", ":lang diff", ":insert-output git diff"]
+
+[keys.normal.space.k]
+p = ":sh echo %{buffer_name} | pbcopy"
+o = ":sh realpath %{buffer_name} | pbcopy"
+
+
+[editor.statusline]
+left = [
+  "mode",
+  "spinner",
+  "version-control",
+  "spacer",
+  "separator",
+  "file-name",
+  "read-only-indicator",
+  "file-modification-indicator",
+
+]
+center = []
+right = [
+  "diagnostics",
+  "workspace-diagnostics",
+  "position",
+  "total-line-numbers",
+  "position-percentage",
+  "file-encoding",
+  "file-line-ending",
+  "file-type",
+  "register",
+  "selections",
+]
+separator = "│"
+
+
+[editor]
+line-number = "relative"
+mouse = true
+rulers = [120]
+true-color = true
+completion-replace = true
+trim-trailing-whitespace = true
+end-of-line-diagnostics = "hint"
+color-modes = true
+auto-format = false
+gutters = ["diff", "diagnostics", "line-numbers", "spacer"]
+
+[editor.inline-diagnostics]
+cursor-line = "hint"
+
+[editor.file-picker]
+hidden = false
+
+[editor.indent-guides]
+render = true
+character = "╎"
+skip-levels = 0
+
+[editor.soft-wrap]
+enable = false
+
+[editor.auto-save]
+focus-lost  = true
+after-delay.enable = true
+after-delay.timeout = 300000

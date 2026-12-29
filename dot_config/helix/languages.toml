@@ -1,0 +1,26 @@
+[language-server.lua-language-server]
+command = "lua-language-server"
+
+[[language]]
+name = "lua"
+language-servers = ["lua-language-server"]
+auto-format = false
+formatter = { command = "stylua", args = ["--search-parent-directories", "--stdin-filepath", "%{buffer_name}", "-"] }
+
+[[language]]
+name = "typescript"
+language-servers = ["ts-lsp", "eslint"]
+auto-format = false
+
+[[language]]
+name = "javascript"
+language-servers = ["ts-lsp", "eslint"]
+auto-format = false
+
+[language-server.ts-lsp]
+command = "typescript-language-server"
+args = ["--stdio"]
+
+[language-server.eslint]
+command = "vscode-eslint-language-server"
+args = ["--stdio"]

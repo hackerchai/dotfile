@@ -1,0 +1,75 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // "shift shift": "file_finder::Toggle"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      // "j k": "vim::NormalBefore"
+    }
+  },
+  {
+    "context": "Pane",
+    "bindings": {
+      "cmd-[": "pane::GoBack"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-cmd-b": "editor::GoToImplementation"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-b": "editor::GoToDeclaration"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-shift-b": "editor::GoToTypeDefinition"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-shift-r": "editor::Rename"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-shift-o": "outline::Toggle",
+      "cmd-f12": "outline_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-p": "file_finder::Toggle"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-k o": "workspace::CopyPath"
+    }
+  },
+  {
+    "bindings": {
+      "cmd-k p": "editor::CopyRelativePath"
+    }
+  }
+]

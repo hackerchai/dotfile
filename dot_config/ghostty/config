@@ -1,6 +1,8 @@
 # Appearance
 # fullscreen = true
-font-family = "Maple Mono NF CN"
+
+font-family = Ioskeley Mono Term
+font-family = Maple Mono NF CN
 font-size = 18
 font-feature = -ss06
 font-thicken = true
