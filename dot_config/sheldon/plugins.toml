@@ -77,4 +77,10 @@ use = [
 ]
 
 [plugins.mcfly]
-inline = 'eval "$(mcfly init zsh)"'
+inline = '''
+eval "$(mcfly init zsh)"
+if (( $+widgets[mcfly-history-widget] )); then
+    bindkey '^[[A' mcfly-history-widget
+    bindkey '^[OA' mcfly-history-widget
+fi
+'''
