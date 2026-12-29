@@ -71,6 +71,3 @@ keybind = vim/i=deactivate_key_table
 
 # Ignore unbound keys in this key table.
 keybind = vim/catch_all=ignore
-
-# Shader
-custom-shader = shaders/cursor_warp.glsl

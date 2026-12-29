@@ -27,13 +27,6 @@ alias cat="bat"
 alias rm="trash" rd="trash -r" md="mkdir -p"
 alias dfh="df -h"  du="dua"
 alias j="z"
-alias limad='lima nerdctl "$@"'
-alias limadc='lima nerdctl compose "$@"'
-alias ls="eza --icons=always"
-alias l="ls -l"
-alias la="ls -a"1
-alias lla="ls -la"
-alias lt="ls --tree"
 alias ac="aicommit2 --all"
 
 export GPG_TTY=$(tty)
@@ -55,10 +48,6 @@ proxy () {
   echo "Proxy on"
 }
 
-# Personal script
-export PATH="~/Binaries/script/:$PATH"
-export PATH="~/Binaries/:$PATH"
-
 # Yazi
 function yy() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
@@ -67,14 +56,6 @@ function yy() {
 		cd -- "$cwd"
 	fi
 	rm -f -- "$tmp"
-}
-
-wg_home () {
-    sudo WG_QUICK_USERSPACE_IMPLEMENTATION=boringtun WG_SUDO=1 wg-quick up  ~/wireguard/home/home.conf
-}
-
-wg_home_off () {
-    sudo WG_QUICK_USERSPACE_IMPLEMENTATION=boringtun WG_SUDO=1 wg-quick down  ~/wireguard/home/home.conf
 }
 
 # rga-fzf config
@@ -89,7 +70,7 @@ rga-fzf() {
 				--preview-window="70%:wrap"
 	)" &&
 	echo "opening $file" &&
-	xdg-open "$file"
+	open "$file"
 }
 
 # Brew
@@ -102,60 +83,28 @@ export RUSTC_WRAPPER="sccache"
 export CARGO_HTTP_MULTIPLEXING="false"
 
 # llvm
-export PATH="$(brew --prefix llvm@18)/bin:$PATH"
 export LDFLAGS="-L/opt/homebrew/opt/llvm/lib"
 export CPPFLAGS="-I/opt/homebrew/opt/llvm/include"
-export DYLD_LIBRARY_PATH=/usr/lib:/usr/local/lib:$DYLD_LIBRARY_PATH
-
-# Wezterm Config
-export XDG_CONFIG_HOME=~/.config
-export WEZTERM_CONFIG_FILE=~/.config/wezterm/wezterm.lua
-
-# Java 8
-export JAVA_8_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_321.jdk/Contents/Home
-export JAVA_17_HOME=/Library/Java/JavaVirtualMachines/jdk-17.jdk/Centents/Home
-export JAVA_22_HOME=/Library/Java/JavaVirtualMachines/jdk-22.jdk/Contents/Home
-export JAVA_HOME=$JAVA_22_HOME
-export MATLAB_JAVA=$JAVA_HOME
-export PATH=$JAVA_HOME/bin:$PATH
-export CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
-
-# Ruby
-export PATH="/usr/local/opt/ruby/bin:$PATH"
-export PKG_CONFIG_PATH="/usr/local/opt/ruby/lib/pkgconfig:$PKG_CONFIG_PATH"
-
-# Curl
-export PATH="/usr/local/opt/curl/bin:$PATH"
-export PKG_CONFIG_PATH="/usr/local/opt/curl/lib/pkgconfig:$PKG_CONFIG_PATH"
 
 # SQLite
-export PATH="/usr/local/opt/sqlite/bin:$PATH"
+export DYLD_LIBRARY_PATH="/opt/homebrew/opt/sqlite/lib:$DYLD_LIBRARY_PATH"
 
-# LaTeX
-export PATH="/Library/TeX/texbin:$PATH"
+# XDG
+export XDG_CONFIG_HOME=~/.config
+
+# Java (Homebrew openjdk)
+export JAVA_HOME=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
+export PATH=$JAVA_HOME/bin:$PATH
 
 # Go
 export GO111MODULE=on
 export GOPROXY=https://goproxy.cn,direct
-# export GOPATH=/Users/hackerchai/go
-export GOPRIVATE=github.com/qbox
 export GOSUMDB=sum.golang.org
 export CGO_CPPFLAGS="-Wno-error -Wno-nullability-completeness -Wno-expansion-to-defined -Wno-builtin-requires-header"
 export PATH="$PATH:$(go env GOPATH)/bin"
 
-# llgo
-export LLGOROOT="/Users/hackerchai/Developer/Work/Qiniu/llgo"
-
-# protobuf
-alias protoc=/Users/hackerchai/Tools/protoc-24.3-osx-x86_64/bin/protoc
-export PATH="$HOME/Tools/protoc-24.3-osx-x86_64/bin:$PATH"
-
-# wasmtime
-export WASMTIME_HOME="$HOME/.wasmtime"
-export PATH="$WASMTIME_HOME/bin:$PATH"
-
 # tldr
-export TEALDEER_CONFIG_DIR="$HOME/.config/tealdeer/config.toml"
+export TEALDEER_CONFIG_DIR="$HOME/.config/tealdeer"
 
 # docker
 export DOCKER_BUILDKIT=1
@@ -175,8 +124,9 @@ export SKIM_DEFAULT_COMMAND="fd --color=never --type file --exclude={.git,.idea,
 # zellij
 export ZELLIJ_CONFIG_FILE="$HOME/.config/zellij/config.kdl"
 
-# wg-quiick
-export WG_QUICK_USERSPACE_IMPLEMENTATION="boringtun"
+if [[ -r "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi
 
 # Plugin Settings
 ## Zsh-Auto-Suggestion Config
@@ -188,31 +138,21 @@ ZSH_AUTOSUGGEST_MANUAL_REBIND=true
 zstyle ':completion:*:git-checkout:*' sort false
 zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
 zstyle ':fzf-tab:*' switch-group ',' '.'
 # Terminal behavior settings
 DISABLE_AUTO_TITLE="true"
-ZSH_AUTOSUGGEST_USE_ASYNC=true
-ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 unsetopt PROMPT_SP
-
-# Rye
-source "$HOME/.rye/env"
-
-# Mise
-eval "$(/opt/homebrew/bin/mise activate zsh)"
-export MISE_DISABLE_TOOLS="node pnpm uv"
 
 export ZSH="$HOME/.local/share/sheldon/repos/github.com/ohmyzsh/ohmyzsh"
 eval "$(sheldon source)"
 
-# pnpm
-export PNPM_HOME="/Users/hackerchai/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-
 # ulimit
 ulimit -n 8192
+
+# Claude Code
+export PATH="$HOME/.local/bin:$PATH"
+
+# Let mise select pnpm, including in shells that inherit the old bin directory.
+export PNPM_HOME="$HOME/Library/pnpm"
+path=("${(@)path:#$PNPM_HOME/bin}")
